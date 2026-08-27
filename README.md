@@ -1,6 +1,6 @@
 # Glimpse-Site
 
-Landing page for [Glimpse](https://github.com/jeremehancock/Glimpse) — a self-hosted
+Landing page for [Glimpse](https://glimpse.dumbprojects.com) — a self-hosted
 web app for browsing your Plex, Jellyfin, or Emby media library.
 
 ## License
