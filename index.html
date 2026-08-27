@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Glimpse — Share your Plex, Jellyfin, or Emby library without sharing your server</title>
+    <meta name="description"
+        content="Glimpse is a self-hosted web app that turns your Plex, Jellyfin, or Emby library into a shareable wall of posters. Send someone a link and they can browse what you have — no account, no access to your server.">
+    <meta name="theme-color" content="#17181a">
+
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <!-- SET BEFORE LAUNCH · These three need the site's real domain. Social
+         previews ignore relative paths, so og:image must stay a full URL. The
+         image itself is currently the square app icon — swap in a 1200 × 630
+         card when you have one. -->
+    <link rel="canonical" href="https://getglimpse.now/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://getglimpse.now/">
+    <meta property="og:title" content="Glimpse — Share your library without sharing your server">
+    <meta property="og:description"
+        content="Someone asks what you have? Send them a link. They browse your posters, descriptions, and trailers — with no account and no access to your server.">
+    <meta property="og:image" content="https://getglimpse.now/assets/img/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://github.com">
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <!-- Scroll-reveal only hides content when JS is there to bring it back. -->
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="siteHeader">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="#top" aria-label="Glimpse home">
+                <img class="brand__mark" src="assets/img/logo.png" alt="" width="36" height="36">
+                <span class="brand__name">Glimpse</span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Main">
+                <a class="nav__link" href="#features">Features</a>
+                <a class="nav__link" href="#how">How it works</a>
+                <a class="nav__link" href="#faq">FAQ</a>
+                <a class="nav__link" href="#support">Support</a>
+                <a class="btn btn--accent btn--small nav__cta" href="https://github.com/jeremehancock/Glimpse"
+                    target="_blank" rel="noopener">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                    </svg>
+                    GitHub
+                </a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav"
+                aria-label="Open menu">
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ── Hero ─────────────────────────────────────────────── -->
+        <section class="hero" id="top">
+            <div class="hero__glow" aria-hidden="true"></div>
+            <div class="wrap hero__inner">
+                <div class="hero__copy reveal">
+                    <p class="eyebrow">
+                        <span class="dot" aria-hidden="true"></span>
+                        Self-hosted · Free &amp; open source
+                    </p>
+                    <h1 class="hero__title">
+                        Share your library,<br>
+                        <span class="grad">not your server.</span>
+                    </h1>
+                    <p class="hero__sub">
+                        Someone asks what you have. Instead of listing it from memory or handing out an account on your
+                        Plex, Jellyfin, or Emby server, you send them a link — and they get a glimpse of your shelves:
+                        the posters, the descriptions, and nothing else.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="btn btn--accent btn--lg" href="https://github.com/jeremehancock/Glimpse"
+                            target="_blank" rel="noopener">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                            </svg>
+                            Get Glimpse on GitHub
+                        </a>
+                        <a class="btn btn--ghost btn--lg" href="#features">See what it does</a>
+                    </div>
+                </div>
+
+                <div class="hero__media reveal reveal--delay">
+                    <!-- SCREENSHOT · Drop the file at data-src into place and it replaces
+                         this placeholder on load. No markup change needed. -->
+                    <div class="shot shot--browser">
+                        <div class="shot__chrome" aria-hidden="true">
+                            <span class="shot__dot"></span><span class="shot__dot"></span><span
+                                class="shot__dot"></span>
+                            <span class="shot__url">glimpse.local</span>
+                        </div>
+                        <div class="shot__ph shot__ph--wide" data-src="assets/img/screenshots/library.png"
+                            data-alt="The Glimpse library showing a grid of movie posters" data-eager>
+                            <svg class="shot__ph-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="4" width="7" height="10" rx="1.5" />
+                                <rect x="14" y="4" width="7" height="10" rx="1.5" />
+                                <rect x="3" y="17" width="7" height="3" rx="1.5" />
+                                <rect x="14" y="17" width="7" height="3" rx="1.5" />
+                            </svg>
+                            <p class="shot__ph-title">Screenshot: the library grid</p>
+                            <p class="shot__ph-hint">assets/img/screenshots/library.png</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Trust strip ──────────────────────────────────────── -->
+        <section class="strip">
+            <div class="wrap strip__inner reveal">
+                <p class="strip__label">Works with</p>
+                <ul class="strip__logos">
+                    <li><img src="assets/img/providers/plex.png" alt="Plex" width="50" height="50"><span>Plex</span>
+                    </li>
+                    <li><img src="assets/img/providers/jellyfin.png" alt="Jellyfin" width="50"
+                            height="50"><span>Jellyfin</span></li>
+                    <li><img src="assets/img/providers/emby.png" alt="Emby" width="50" height="50"><span>Emby</span>
+                    </li>
+                </ul>
+                <p class="strip__note">One at a time, or all three at once.</p>
+            </div>
+        </section>
+
+        <!-- ── Features ─────────────────────────────────────────── -->
+        <section class="section" id="features">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">Features</p>
+                    <h2 class="section__title">Everything you need to show off your library</h2>
+                    <p class="section__sub">
+                        Your media server is built for playing things. Glimpse is built for the moment before that —
+                        when someone is deciding, scrolling, or finding out what you have in the first place. That
+                        includes you, on the sofa, at eleven at night.
+                    </p>
+                </div>
+
+                <div class="grid grid--features">
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="4" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="4" width="7" height="7" rx="1.5" />
+                                <rect x="3" y="13" width="7" height="7" rx="1.5" />
+                                <rect x="14" y="13" width="7" height="7" rx="1.5" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Your whole library as posters</h3>
+                        <p class="card__text">
+                            Movies and TV Shows in one clean grid, with the artwork your server already has. Glimpse
+                            keeps its own copy of it, so the page loads fast every time.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 5.5h7l1.6 2H21v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Z" />
+                                <path d="m8 13 8-4M8 9l8 4" opacity=".55" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">You decide what they see</h3>
+                        <p class="card__text">
+                            Name any library you would rather keep to yourself and Glimpse leaves it out entirely. It
+                            is never fetched, so there is simply nothing there to find.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M10 14 20 4" />
+                                <path d="M20 4v5.5M20 4h-5.5" />
+                                <path
+                                    d="M17 13.5v5A2.5 2.5 0 0 1 14.5 21h-8A2.5 2.5 0 0 1 4 18.5v-8A2.5 2.5 0 0 1 6.5 8h5" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Nothing to install or sign up</h3>
+                        <p class="card__text">
+                            Whoever you send it to just opens the link. No account to make, no app to download, and
+                            nothing to explain about how it works.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.6-3.6" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Find anything, sorted your way</h3>
+                        <p class="card__text">
+                            Start typing and the grid narrows as you go. Or filter to one genre, run it A–Z, or flip to
+                            newest-first to see what landed recently.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+                                <circle cx="8.75" cy="8.75" r="1.35" fill="currentColor" stroke="none" />
+                                <circle cx="15.25" cy="15.25" r="1.35" fill="currentColor" stroke="none" />
+                                <circle cx="15.25" cy="8.75" r="1.35" fill="currentColor" stroke="none" />
+                                <circle cx="8.75" cy="15.25" r="1.35" fill="currentColor" stroke="none" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Roll the Dice</h3>
+                        <p class="card__text">
+                            For the nights nobody can decide. One tap picks something at random from your movies or
+                            your shows, and that is what you are watching.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2.5" y="4" width="19" height="12" rx="2" />
+                                <path d="M7.5 20h9M12 16v4" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Every server, one app</h3>
+                        <p class="card__text">
+                            Run Plex, Jellyfin, and Emby side by side. Switch between them with one tap, and Glimpse
+                            wears each server's own colors so you know where you are.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                                <path d="M3 9h18" />
+                                <path d="M7 13h6M7 16.5h9" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">The details, without the digging</h3>
+                        <p class="card__text">
+                            Open anything to read its description and see the cast and genres — enough to decide
+                            whether tonight is really the night for it.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M10.5 8.75 15.5 12l-5 3.25V8.75Z" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Trailers, right there</h3>
+                        <p class="card__text">
+                            Movies come with a trailer you can play on the page you are already on, so anyone can size
+                            something up before committing an evening to it.
+                        </p>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                                <path d="M11 18.5h2" />
+                            </svg>
+                        </span>
+                        <h3 class="card__title">Built for a phone first</h3>
+                        <p class="card__text">
+                            Menus and details open as trays you swipe away, and you drag sideways to move between
+                            Movies and TV Shows. Add it to a home screen too.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── How it works ─────────────────────────────────────── -->
+        <section class="section section--alt" id="how">
+            <div class="wrap">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">How it works</p>
+                    <h2 class="section__title">Three steps and you have something to send</h2>
+                </div>
+
+                <ol class="steps">
+                    <li class="step reveal">
+                        <span class="step__num">1</span>
+                        <h3 class="step__title">Point it at your server</h3>
+                        <p class="step__text">
+                            Give Glimpse your server's address and an access token, then name the libraries you would
+                            rather not show anyone.
+                        </p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__num">2</span>
+                        <h3 class="step__title">Let it fetch once</h3>
+                        <p class="step__text">
+                            Glimpse reads your movies and shows, pulls down the posters and backdrops, and builds its
+                            own copy.
+                        </p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__num">3</span>
+                        <h3 class="step__title">Send the link</h3>
+                        <p class="step__text">
+                            On your own network the address just works. To reach someone outside it, put Glimpse behind
+                            a reverse proxy.
+                        </p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ── Install CTA ──────────────────────────────────────── -->
+        <section class="section" id="get-started">
+            <div class="wrap">
+                <div class="cta reveal">
+                    <div class="cta__copy">
+                        <h2 class="cta__title">Run it on your own server</h2>
+                        <p class="cta__text">
+                            Glimpse is one self-hosted container sitting next to your media server. It is yours: no
+                            accounts, no third party in the middle, and nothing phoning home. You decide who gets the
+                            address. The full setup — the compose file, every option, and how to find your tokens — is
+                            on GitHub.
+                        </p>
+                        <div class="cta__actions">
+                            <a class="btn btn--accent btn--lg" href="https://github.com/jeremehancock/Glimpse#-installation"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                                </svg>
+                                Installation guide
+                            </a>
+                            <a class="btn btn--ghost btn--lg" href="https://github.com/jeremehancock/Glimpse/issues"
+                                target="_blank" rel="noopener">Report an issue</a>
+                        </div>
+                    </div>
+                    <ul class="cta__list">
+                        <li>Runs in Docker from a single compose file</li>
+                        <li>Everything it keeps lives in one folder you own</li>
+                        <li>Shares over your network or your reverse proxy</li>
+                        <li>Free and open source under the MIT license</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Marquee ──────────────────────────────────────────── -->
+        <section class="section section--alt section--marquee" id="marquee">
+            <div class="wrap">
+                <div class="section__head section__head--center reveal">
+                    <p class="eyebrow eyebrow--plain sibling__eyebrow">A different app, same developer</p>
+                    <h2 class="section__title">If you run Plex, take a look at Marquee too</h2>
+                </div>
+
+                <div class="sibling reveal">
+                    <div class="sibling__mark">
+                        <img src="assets/img/marquee-logo.svg" alt="The Marquee logo" width="260" height="260">
+                        <p class="sibling__name">Marquee</p>
+                        <p class="sibling__tag">Poster management for Plex</p>
+                    </div>
+
+                    <div class="sibling__copy">
+                        <p class="sibling__text">
+                            Marquee is a separate self-hosted app — not a part of Glimpse, and not something you need
+                            to run it. Where Glimpse shows the posters your library already has, Marquee is for
+                            changing them.
+                        </p>
+                        <p class="sibling__text">
+                            It pulls every poster out of Plex, lets you swap in better artwork for the ones that never
+                            looked right, and sends your choice back to Plex locked so an agent refresh cannot quietly
+                            undo it.
+                        </p>
+                        <div class="sibling__actions">
+                            <a class="btn btn--marquee btn--lg" href="https://getmarquee.now" target="_blank"
+                                rel="noopener">Get Marquee</a>
+                            <a class="btn btn--ghost btn--lg" href="https://github.com/jeremehancock/Marquee"
+                                target="_blank" rel="noopener">Marquee on GitHub</a>
+                        </div>
+                        <p class="sibling__note">Plex only · Self-hosted · Free and open source</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── FAQ ──────────────────────────────────────────────── -->
+        <section class="section" id="faq">
+            <div class="wrap wrap--narrow">
+                <div class="section__head reveal">
+                    <p class="eyebrow eyebrow--plain">FAQ</p>
+                    <h2 class="section__title">Questions, answered</h2>
+                </div>
+
+                <div class="faq">
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can people watch my media through it?</summary>
+                        <div class="faq__a">
+                            <p>No, and that is the whole point. Glimpse shares the catalog, not the content. Visitors
+                                see posters, descriptions, cast, and movie trailers — none of your media plays and
+                                none of it downloads. It answers "what do you have?" without answering "can I have
+                                it?"</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">How do I actually share it with someone?</summary>
+                        <div class="faq__a">
+                            <p>You send them the address. On your own network that is all there is to it. To reach
+                                someone outside your house, put Glimpse behind the reverse proxy you already use for
+                                anything else you expose, give it a hostname, and share that.</p>
+                            <p>Because Glimpse holds its own copy of your artwork and details, the link works even if
+                                your media server is asleep, busy, or unreachable.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Do they need an account? Is it protected?</summary>
+                        <div class="faq__a">
+                            <p>No account — that is what makes it easy to hand out. It also means there is no sign-in
+                                standing in front of it, so treat the link itself as the key: anyone who has it, or who
+                                can reach the address, can browse what you published.</p>
+                            <p>So decide deliberately how far it reaches, and set your library exclusions before you
+                                share it. If you want a password, add one at your reverse proxy the same way you would
+                                for anything else.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can I keep some libraries out of it?</summary>
+                        <div class="faq__a">
+                            <p>Yes, and it is a real exclusion rather than a filter you could slip past. Name the
+                                libraries to leave out and Glimpse never fetches them at all — no posters, no titles,
+                                nothing. They cannot appear in a search, behind a genre filter, or in a random pick,
+                                because none of it was ever there.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can it change anything on my media server?</summary>
+                        <div class="faq__a">
+                            <p>No. Glimpse only ever reads from your server, and the people you share it with never
+                                reach your server at all — they are looking at Glimpse's own copy. There is no path by
+                                which a visitor could rename, move, retag, or delete anything.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Can I connect more than one server?</summary>
+                        <div class="faq__a">
+                            <p>Yes. Run Plex and Jellyfin and Emby side by side if you like. With two servers you get a
+                                toggle, with three you get a switcher, and each one also has its own address you can
+                                bookmark. You choose which one people see first.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Does it work on their phone?</summary>
+                        <div class="faq__a">
+                            <p>That is where it is happiest, and it matters — most people will open your link on a
+                                phone. Menus and details appear as trays you swipe down to dismiss, you drag sideways
+                                to move between Movies and TV Shows, and anyone can add it to their home screen so it
+                                opens full screen with its own icon.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">Will visitors put load on my server?</summary>
+                        <div class="faq__a">
+                            <p>None at all. Everyday browsing never touches your media server — Glimpse serves its own
+                                copy, so ten people scrolling your library is ten people scrolling Glimpse. Your server
+                                only hears from it on the schedule you set, and even then it only downloads artwork
+                                that actually changed.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">What does it cost?</summary>
+                        <div class="faq__a">
+                            <p>Nothing. Glimpse is free and open source under the MIT license — no accounts, no
+                                subscriptions, no telemetry.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq__item reveal">
+                        <summary class="faq__q">How do I install it?</summary>
+                        <div class="faq__a">
+                            <p>It runs as a Docker container. The
+                                <a href="https://github.com/jeremehancock/Glimpse" target="_blank"
+                                    rel="noopener">GitHub repository</a> has the compose file, every configuration
+                                option, and step-by-step instructions for finding your Plex, Jellyfin, or Emby token.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Support ──────────────────────────────────────────── -->
+        <section class="section section--alt" id="support">
+            <div class="wrap wrap--narrow">
+                <div class="support reveal">
+                    <span class="support__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 20.5s-7.5-4.4-7.5-9.4a4.1 4.1 0 0 1 7.5-2.3 4.1 4.1 0 0 1 7.5 2.3c0 5-7.5 9.4-7.5 9.4Z" />
+                        </svg>
+                    </span>
+                    <h2 class="support__title">Support development</h2>
+                    <p class="support__text">
+                        Glimpse is free and always will be. If it has earned a spot on your home screen, you can throw
+                        a few dollars at ongoing development — or, let's be honest, at another hard drive for the
+                        server that is definitely not running out of room.
+                    </p>
+                    <a class="btn btn--accent btn--lg" href="https://www.buymeacoffee.com/jeremehancock"
+                        target="_blank" rel="noopener">
+                        <svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z" />
+                            <path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+                            <path d="M8 3.5v2M12 3.5v2" />
+                        </svg>
+                        Buy me a coffee
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="brand" href="#top" aria-label="Glimpse home">
+                    <img class="brand__mark" src="assets/img/logo.png" alt="" width="32" height="32">
+                    <span class="brand__name">Glimpse</span>
+                </a>
+                <p class="site-footer__tag">Share your Plex, Jellyfin, or Emby library — not your server.</p>
+            </div>
+
+            <nav class="site-footer__links" aria-label="Footer">
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="#faq">FAQ</a>
+                <a href="#support">Support</a>
+                <a href="https://github.com/jeremehancock/Glimpse" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://github.com/jeremehancock/Glimpse/issues" target="_blank" rel="noopener">Issues</a>
+                <a href="https://github.com/jeremehancock/Glimpse/blob/main/LICENSE" target="_blank"
+                    rel="noopener">License</a>
+            </nav>
+        </div>
+
+        <div class="wrap site-footer__legal">
+            <p>&copy; <span id="year">2026</span> <a href="https://jeremehancock.com" target="_blank"
+                    rel="noopener">Jereme Hancock</a>. Released under the MIT license.</p>
+            <p>Not affiliated with or endorsed by Plex, Jellyfin, or Emby.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>
