@@ -16,6 +16,10 @@
     --radius-sm: 10px;
     --shadow: 0 18px 40px rgba(0, 0, 0, .38);
     --shadow-lg: 0 30px 70px rgba(0, 0, 0, .5);
+    /* The family ring: a 1px light edge and a soft shadow that lift a logo's
+       dark square off the dark page. Same values as the CLIX site and the
+       Glimpse app header (v1.8.1). */
+    --logo-ring: 0 0 0 1px rgba(255, 255, 255, .14), 0 6px 16px rgba(0, 0, 0, .35);
 
     --wrap: 1140px;
     --pad: 24px;
@@ -224,6 +228,7 @@ p {
 
 .brand__mark {
     border-radius: 9px;
+    box-shadow: var(--logo-ring);
 }
 
 .nav {
@@ -755,6 +760,7 @@ p {
     height: 52px;
     flex: none;
     border-radius: 12px;
+    box-shadow: var(--logo-ring);
 }
 
 .family__name {
