@@ -10,12 +10,13 @@
     <meta name="theme-color" content="#17181a">
 
     <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
     <link rel="icon" href="assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <!-- SET BEFORE LAUNCH · These three need the site's real domain. Social
          previews ignore relative paths, so og:image must stay a full URL. The
-         image itself is currently the square app icon — swap in a 1200 × 630
-         card when you have one. -->
+         image is a 1200 × 630 card: the logo, the hero headline and a crop of
+         the library screenshot. -->
     <link rel="canonical" href="https://getglimpse.now/">
 
     <meta property="og:type" content="website">
@@ -24,6 +25,9 @@
     <meta property="og:description"
         content="Someone asks what you have? Send them a link. They browse your posters, descriptions, and trailers — with no account and no access to your server.">
     <meta property="og:image" content="https://getglimpse.now/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Glimpse: share your library, not your server. A wall of movie posters from a Glimpse library.">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://github.com">
@@ -39,7 +43,7 @@
     <header class="site-header" id="siteHeader">
         <div class="wrap site-header__inner">
             <a class="brand" href="#top" aria-label="Glimpse home">
-                <img class="brand__mark" src="assets/img/logo.png" alt="" width="36" height="36">
+                <img class="brand__mark" src="assets/img/logo.svg" alt="" width="36" height="36">
                 <span class="brand__name">Glimpse</span>
             </a>
 
@@ -560,7 +564,7 @@
         <div class="wrap site-footer__inner">
             <div class="site-footer__brand">
                 <a class="brand" href="#top" aria-label="Glimpse home">
-                    <img class="brand__mark" src="assets/img/logo.png" alt="" width="32" height="32">
+                    <img class="brand__mark" src="assets/img/logo.svg" alt="" width="32" height="32">
                     <span class="brand__name">Glimpse</span>
                 </a>
                 <p class="site-footer__tag">Share your Plex, Jellyfin, or Emby library — not your server.</p>
